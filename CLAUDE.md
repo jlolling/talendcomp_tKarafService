@@ -12,7 +12,7 @@ mvn clean install                      # test, assemble component(s), copy them 
 mvn test -Dtest=SomeTest#someMethod   # single test class or method
 ```
 
-Java 8; `cimt-talendcomp-maven-plugin` 5.0: the components are assembled in the phase `install`, `mvn package` only builds the jar. `custom_component_folder` is defined in `~/.m2/settings.xml`.
+Java 17 (`<release>17</release>`); `cimt-talendcomp-maven-plugin` 5.2.1: the components are assembled in the phase `install`, `mvn package` only builds the jar. `custom_component_folder` is defined in `~/.m2/settings.xml`.
 All tests (`TestCollectMetrics`, `TestInstallCheckServices`) connect via JMX/RMI to real Karaf servers (`*.gvl.local`, `localhost:1099`) and fail elsewhere. Use `-DskipTests` when they are unavailable.
 
 `log4j-api` is `provided`: the Talend job runtime supplies log4j2, so it is not bundled into the components.
